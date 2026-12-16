@@ -1,0 +1,69 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+#define MAX 10
+
+int st[MAX];
+int top=-1;
+
+//PUSH
+void push(int st[],int val){
+    if(top==MAX-1){
+        printf("struct dolu!");
+    }
+    else{
+        top++;
+        st[top]=val;
+    }
+}
+//POP
+int pop(int st[]){
+    if(top==-1){
+        printf("struct boş!");
+        return -1;
+    }
+    else{
+        int val=st[top];
+        top--;
+        return val;
+    }
+}
+
+//PEEK
+int peek(int st[]){
+    if(top==-1){
+        printf("struct bos!");
+        return -1;
+    }
+    else{
+        return st[top];
+    }
+}
+
+//DİSPLAY
+void display(int st[]){
+    for(int i=top ; i>=0 ; i--){
+        printf("%d ",st[i]);
+    }
+}
+
+//PROGRAMIN ÇALIŞTIĞI YER
+int main(){
+
+    int val;
+
+    push(st,55);
+    push(st,66);
+    push(st,77);
+
+    val=pop(st);
+
+    printf("Silinen eleman: %d\n", val);
+
+    printf("Stack: ");
+    display(st);
+
+    printf("\nEn ustteki: %d\n", peek(st));
+
+    return 0;
+}
